@@ -31,7 +31,7 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .brand span{color:var(--accent)}
 .navlinks{display:flex;gap:28px}
 .navlinks button{font-size:14px;color:var(--ink-2);transition:color .15s}
-.navlinks button:hover{color:var(--ink)}
+.navlinks button:hover,.navlinks button.on{color:var(--ink)}
 @media(max-width:640px){.navlinks{gap:16px}.navlinks button{font-size:13px}.navlinks .hide-sm{display:none}}
 
 /* hero */
@@ -64,13 +64,38 @@ section.block{padding:84px 0;border-top:1px solid var(--line)}
 @media(max-width:760px){.sec-head{grid-template-columns:1fr;gap:10px}}
 
 /* about */
-.about-grid{display:grid;grid-template-columns:200px 1fr 300px;gap:40px}
+.about-grid{display:grid;grid-template-columns:1fr 300px;gap:56px}
 .about-grid .body p{font-size:18px;color:var(--ink-2);margin-bottom:18px;max-width:62ch}
 .facts{border-left:1px solid var(--line);padding-left:28px}
 .facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:18px}
 .facts dt:first-child{margin-top:0}
 .facts dd{font-size:15px;margin-top:3px}
 @media(max-width:960px){.about-grid{grid-template-columns:1fr}.about-grid>.spacer{display:none}.facts{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}
+
+/* hero links */
+.links-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.linkbtn{display:inline-flex;align-items:center;gap:9px;padding:11px 16px 11px 15px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:15px;font-weight:500;text-decoration:none;transition:background .15s,color .15s,transform .15s}
+.linkbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
+.linkbtn span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.linkbtn i{font-style:normal;font-size:14px;opacity:.85}
+.linkbtn:hover{background:var(--accent);color:#fffdf9;transform:translateY(-1px)}
+
+/* tabs */
+.tabs-area{border-top:1px solid var(--line);padding:36px 0 90px;scroll-margin-top:62px}
+.tabbar{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:40px;overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{position:relative;padding:14px 18px 16px;font-family:var(--serif);font-size:22px;color:var(--ink-3);white-space:nowrap;transition:color .15s}
+.tabbar button:hover{color:var(--ink)}
+.tabbar button.on{color:var(--ink)}
+.tabbar button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--accent)}
+@media(max-width:640px){.tabbar{flex-wrap:wrap;gap:0 2px;overflow:visible}.tabbar button{font-size:16px;padding:10px 9px 12px}.tabbar button.on::after{left:6px;right:6px}}
+.tabpanel{display:none}
+.tabpanel.on{display:block;animation:fade .35s ease both}
+.panel-title{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,40px);letter-spacing:-.02em;line-height:1.1;margin-bottom:30px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#e5efe6;color:#2f6b3a;vertical-align:middle}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#3f8a4c}
+.card .badge{align-self:flex-start}
+.p-hero .badge{margin-left:10px}
 
 /* project cards */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
@@ -237,9 +262,10 @@ body.outline .outline-banner{display:flex}
   <div class="wrap">
     <button class="brand" data-go="top">Charles Krebs<span>.</span></button>
     <div class="navlinks">
-      <button data-go="work">Work</button>
-      <button data-go="about" class="hide-sm">About</button>
-      <button data-go="experience">Experience</button>
+      <button data-tab="projects">Projects</button>
+      <button data-tab="about-me" class="hide-sm">About Me</button>
+      <button data-tab="work-experience" class="hide-sm">Work Experience</button>
+      <button data-tab="skills" class="hide-sm">Skills</button>
       <button data-go="contact">Contact</button>
     </div>
   </div>
@@ -254,12 +280,10 @@ body.outline .outline-banner{display:flex}
     <h1 class="name">Charles Krebs</h1>
     <p class="lede">I'm a mechanical engineering student at Tufts University, minoring in music engineering. I grew up in northeastern Vermont, where I participated in a lot of music, whether it was jazz band or symphony orchestra, and spent most of the rest of my free time outdoors in some form or another. I always loved to try to understand the things around me and figure out how they work. These factors eventually led me to the world of acoustics, and also encouraged me to make a positive difference in the world, particularly surrounding sustainability and environmental issues.</p>
     <p class="lede">I have a particular interest in research and design in engineering, centered heavily around acoustics. Specifically, I am excited by electro-acoustic transducers and architectural acoustics.</p>
-    <div class="meta">
-      <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Medford, MA</span>
-      <a class="chip" href="mailto:charles.krebs@tufts.edu"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>charles.krebs@tufts.edu</a>
-      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 19V8l8-4 8 4v11"/><path d="M9 19v-6h6v6"/></svg>B.S. Mechanical Engineering, May 2027</span>
-      <a class="chip" href="https://www.linkedin.com/in/charles-krebs-938680330" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
-      <a class="chip" href="Charles_Krebs_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume (PDF)</a>
+    <div class="links-row">
+      <a class="linkbtn" href="mailto:charles.krebs@tufts.edu"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>charles.krebs@tufts.edu</span><i>↗</i></a>
+      <a class="linkbtn" href="https://www.linkedin.com/in/charles-krebs-938680330" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span>LinkedIn</span><i>↗</i></a>
+      <a class="linkbtn" href="Charles_Krebs_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Resume (PDF)</span><i>↗</i></a>
     </div>
     </div>
     <div class="portrait"><img src="img/headshot.jpg" alt="Charles Krebs"></div>
@@ -267,43 +291,44 @@ body.outline .outline-banner{display:flex}
     <svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path id="wavepath"/><path class="env" id="envpath"/></svg>
   </header>
 
-  <section class="block" id="work">
+  <section class="tabs-area" id="tabs">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">01 — Projects</span><h2>Projects</h2></div>
-      <div class="filters" id="filters"></div>
-      <div class="grid" id="cards"></div>
-    </div>
-  </section>
-
-  <section class="block" id="about">
-    <div class="wrap">
-      <div class="sec-head"><span class="mono">02 — About</span><h2>About Me:</h2></div>
-      <div class="about-grid">
-        <div class="spacer"></div>
-        <div class="body">
-          <p>In my free time I enjoy backpacking, climbing, playing the guitar, trombone, and piano, running, and XC skiing. I competed as an NCAA Division III cross country and track athlete, focused mainly on the mile and 800 m events.</p>
-        </div>
-        <dl class="facts">
-          <dt>Education</dt><dd>Tufts University<br>B.S. Mechanical Engineering<br>Minor in Music Engineering</dd>
-          <dt>Graduating</dt><dd>May 2027</dd>
-          <dt>Focus</dt><dd>Acoustics · Product design · Fabrication · Audio electronics</dd>
-          <dt>Recognition</dt><dd>Dean's List, five semesters</dd>
-        </dl>
+      <div class="tabbar" role="tablist">
+        <button role="tab" data-tab="projects">Projects</button>
+        <button role="tab" data-tab="about-me">About Me</button>
+        <button role="tab" data-tab="work-experience">Work Experience</button>
+        <button role="tab" data-tab="skills">Skills</button>
       </div>
-    </div>
-  </section>
 
-  <section class="block" id="experience">
-    <div class="wrap">
-      <div class="sec-head"><span class="mono">03 — Experience</span><h2>Where I've worked</h2></div>
-      <div class="xp"><div class="spacer"></div><div class="xp-list" id="xp"></div></div>
-    </div>
-  </section>
+      <div class="tabpanel" data-panel="projects">
+        <div class="filters" id="filters"></div>
+        <div class="grid" id="cards"></div>
+      </div>
 
-  <section class="block" id="skills">
-    <div class="wrap">
-      <div class="sec-head"><span class="mono">04 — Toolkit</span><h2>Skills &amp; tools</h2></div>
-      <div class="skills" id="skillgrid"></div>
+      <div class="tabpanel" data-panel="about-me">
+        <h2 class="panel-title">About Me:</h2>
+        <div class="about-grid">
+          <div class="body">
+            <p>In my free time I enjoy backpacking, climbing, playing the guitar, trombone, and piano, running, and XC skiing. I competed as an NCAA Division III cross country and track athlete, focused mainly on the mile and 800 m events.</p>
+          </div>
+          <dl class="facts">
+            <dt>Education</dt><dd>Tufts University<br>B.S. Mechanical Engineering<br>Minor in Music Engineering</dd>
+            <dt>Graduating</dt><dd>May 2027</dd>
+            <dt>Focus</dt><dd>Acoustics · Product design · Fabrication · Audio electronics</dd>
+            <dt>Recognition</dt><dd>Dean's List, five semesters</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="tabpanel" data-panel="work-experience">
+        <h2 class="panel-title">Work Experience</h2>
+        <div class="xp-list" id="xp"></div>
+      </div>
+
+      <div class="tabpanel" data-panel="skills">
+        <h2 class="panel-title">Skills</h2>
+        <div class="skills" id="skillgrid"></div>
+      </div>
     </div>
   </section>
 
@@ -359,7 +384,7 @@ const PROJECTS = [
   title:"Banjo Construction & Head-Tension Acoustics",
   kicker:"Acoustic Instrument Design · Spring 2026",
   category:"Acoustics",
-  featured:true,
+  
   summary:"Design and construction of a five-string banjo, followed by a study of how head tension affects the fundamental frequency of the head, comparing recorded measurements with a COMSOL finite element model.",
   cover:"banjo-hero.jpg",
   glance:{
@@ -809,10 +834,175 @@ def get_weight(voltage):
     reflection:`<p>The project gave the team hands-on experience with Instron compression testing, the Markforged printing workflow, and modeling complex curved geometry in CAD. A future printed plate should use a printer that can lay fiber in multiple directions, producing a woven layup closer to the structure of a production plate.</p>`
   },
   links:[]
+},
+{
+  id:"dodec",
+  status:"ongoing",
+  title:"Dodecahedral Loudspeaker Array for Directive Room Acoustic Measurement",
+  kicker:"Senior Thesis · 2026–27",
+  category:"Acoustics",
+  featured:true,
+  summary:"A low-cost, 3D-printed array of 12 independently driven loudspeakers, designed to reproduce the directional radiation patterns of instruments and speech for room acoustic measurement and auralization.",
+  cover:"dodec-cad.jpg",
+  coverFit:"contain",
+  sectionLabels:{results:"Current status", reflection:"Next steps"},
+  glance:{
+    role:"Lead researcher (individual thesis)",
+    team:"Advisor: Kelsey Rogers",
+    course:"Senior thesis, Mechanical Engineering, Tufts",
+    timeline:"2026–27 (ongoing)"
+  },
+  metrics:[
+    {v:"12", l:"Independently driven channels, one per driver"},
+    {v:"N = 2", l:"Spherical-harmonic order (9 coefficients)"},
+    {v:"260 mm", l:"Vertex-to-vertex size, reduced from 350 mm"},
+    {v:"0.84–1.06 kHz", l:"Predicted spatial aliasing onset"}
+  ],
+  sections:{
+    overview:`<p>Room acoustic measurements normally use an omnidirectional loudspeaker, but real sources such as a violin or a voice radiate unevenly. A source that can reproduce those directivity patterns makes room metrics and auralizations more realistic. Research groups such as IEM Graz, RWTH Aachen, and Penn State have built arrays that do this, but they are complex and expensive. The goal of this thesis is a simpler array that practitioners could build themselves.</p>
+      <p>The array uses 12 drivers on a 3D-printed dodecahedron. Because each driver gets its own signal, the array can play an omnidirectional pattern or a directive one. It will be used to measure Tufts music spaces with a first-order ambisonic microphone, and its results compared against a conventional omnidirectional source.</p>`,
+    challenge:`<p>The main trade-offs are between pattern order, channel count, size, and cost:</p>
+      <ul><li><strong>Pattern order:</strong> an order-N pattern needs (N + 1)² channels. A dodecahedron's 12 faces support order 2 (9 coefficients), which the literature places near the threshold of audibility. An icosahedron would reach order 3 but needs 20 channels, roughly doubling cost and build complexity.</li>
+      <li><strong>Size:</strong> a smaller array pushes the spatial aliasing limit higher (f<sub>a</sub> ≈ Nc / 2πr), but leaves less room for drivers and less air volume behind them.</li>
+      <li><strong>Signal chain:</strong> driving every speaker from its own amplifier channel makes real-time directive playback possible and keeps channels matched, but it is the largest cost in the project.</li></ul>`,
+    process:`<h3>Geometry and size</h3>
+      <p>I benchmarked published directive arrays to choose the size. The design went from 350 mm to 250 mm and settled at 260 mm vertex to vertex, which raises the predicted aliasing onset from about 620 Hz to roughly 0.84–1.06 kHz. None of the published 12-driver, order-2 arrays reports beamforming at 3–4 kHz; arrays that work at higher frequencies switch to a different control scheme above their limit.</p>
+      <div class="tablewrap"><table class="data"><thead><tr><th>Array</th><th>Drivers / order</th><th>Radius</th><th>Reported upper limit</th></tr></thead><tbody>
+      <tr><td>IEM ICO (Zotter)</td><td>20 / 3</td><td>300 mm</td><td>≈ 600 Hz</td></tr>
+      <tr><td>IEM / sonible IKO</td><td>20 / 3</td><td>210 mm</td><td>Crossover 1.5 kHz</td></tr>
+      <tr><td>ITA dodecahedron (Pollow)</td><td>12 / ~2</td><td>150 mm</td><td>≈ 1.5 kHz</td></tr>
+      <tr><td>IEM 16-driver (Kerscher)</td><td>16 / 3</td><td>85 mm</td><td>Patterns deform from 2.5 kHz</td></tr>
+      <tr><td>Penn State CSLA (Neal)</td><td>20 / 3</td><td>76 mm</td><td>Breakdown 2.5–4 kHz</td></tr>
+      <tr><td><strong>This work</strong></td><td>12 / 2</td><td>130 mm</td><td>~0.84–1.06 kHz (predicted)</td></tr></tbody></table></div>
+      <h3>Enclosure</h3>
+      <p>The enclosure is fully parametric in Onshape and will be printed in PETG on a Bambu Lab H2C as two hemispheres split at the equator. The 6 mm walls are printed as a sandwich (solid perimeters around a gyroid core), and each Peerless TC9FD18 3.5" driver is surface-mounted with through-bolts and nyloc nuts so nothing threads into the plastic. The halves join at a gasketed lap joint with countersunk bolts into captive nuts, and three speakON connectors exit through flattened vertices on the bottom.</p>
+      <p>All 12 drivers share one air volume. This is simpler to build and supports higher orders at low frequency. The trade-off is acoustic coupling between drivers, which will be compensated with multichannel (MIMO) filtering. For the directional modes, the drivers' volume velocities sum to zero, so the shared air only acts as a spring in the omnidirectional mode.</p>
+      <h3>Signal chain</h3>
+      <p>Each driver has its own D/A and amplifier channel, all on one clock. This allows real-time directive playback and measures all drivers in one pass, so room conditions can't drift between drivers.</p>
+      <figure class="diagram" style="cursor:default"><svg viewBox="0 0 760 250" role="img" aria-label="Signal chain diagram">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b7f88"/></marker></defs>
+        <g font-family="Inter,system-ui,sans-serif" font-size="13" text-anchor="middle">
+          <rect x="20" y="30" width="150" height="56" rx="9" fill="#16181d"/><text x="95" y="54" fill="#fff" font-weight="600">Laptop</text><text x="95" y="72" fill="#c9c6bf" font-size="12">Python</text>
+          <rect x="20" y="160" width="150" height="56" rx="9" fill="#b4532a"/><text x="95" y="184" fill="#fff" font-weight="600">Ambeo VR mic</text><text x="95" y="202" fill="#f3e3d9" font-size="12">First-order ambisonic</text>
+          <rect x="250" y="95" width="170" height="60" rx="9" fill="#16181d"/><text x="335" y="120" fill="#fff" font-weight="600">Audient iD48</text><text x="335" y="138" fill="#c9c6bf" font-size="12">12 D/A outs · mic preamps</text>
+          <rect x="490" y="40" width="130" height="50" rx="9" fill="#16181d"/><text x="555" y="62" fill="#fff" font-weight="600">Ashly FX60.8</text><text x="555" y="78" fill="#c9c6bf" font-size="12">8-ch amplifier</text>
+          <rect x="490" y="160" width="130" height="50" rx="9" fill="#16181d"/><text x="555" y="182" fill="#fff" font-weight="600">Ashly FX60.8</text><text x="555" y="198" fill="#c9c6bf" font-size="12">8-ch amplifier</text>
+          <polygon points="690,100 728,100 745,125 728,150 690,150 673,125" fill="#e9e3d7" stroke="#b4532a" stroke-width="1.5"/><text x="709" y="122" fill="#15171c" font-weight="600">Array</text><text x="709" y="138" fill="#4a4e57" font-size="11">12 drivers</text>
+        </g>
+        <g stroke="#7b7f88" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+          <path d="M170 58 L210 58 L210 112 L248 112"/><path d="M170 188 L210 188 L210 138 L248 138"/>
+          <path d="M420 115 L455 115 L455 65 L488 65"/><path d="M420 135 L455 135 L455 185 L488 185"/>
+          <path d="M620 65 L650 65 L650 112 L675 112"/><path d="M620 185 L650 185 L650 138 L675 138"/>
+        </g>
+        <g font-family="Inter,system-ui,sans-serif" font-size="11" fill="#7b7f88" text-anchor="middle">
+          <text x="210" y="48">USB</text><text x="210" y="208">4 × XLR</text><text x="462" y="129" text-anchor="start">DB25 + TRS</text><text x="650" y="230">3 × speakON NL8</text>
+        </g></svg><figcaption>One D/A and amplifier channel per driver, all on the iD48's clock</figcaption></figure>
+      <h3>Software and directivity filters</h3>
+      <p>I chose Python over Max for the measurement and control software because it's free, works with version control, and has signal-processing and spherical-harmonic libraries. A first version of the impulse-response tool is written: a Tkinter interface that plays an exponential sine sweep, deconvolves it with a Farina inverse filter, displays the four ambisonic channels, and saves files for comparison in Room EQ Wizard. Directive patterns will be fit to measured instrument directivity data (starting with the BYU violin data) and turned into FIR filters for each driver.</p>`,
+    results:`<ul><li><strong>Done:</strong> literature review (written as a thesis chapter), array-size benchmark, equipment decision matrix, design decision log, 3D-print material study, parametric CAD, a working Python impulse-response prototype, and the full hardware order.</li>
+      <li><strong>In progress:</strong> finishing the CAD at the final size, test prints, and a research poster.</li>
+      <li><strong>First milestone:</strong> an assembled array producing an omnidirectional impulse response that meets ISO 3382-1 decay-range requirements (≥ 35 dB for T20, ≥ 45 dB for T30), with channel gains matched to ±0.5 dB.</li></ul>
+      <div class="callout">The omnidirectional measurement is the order-0 test of the full chain: it checks every channel at once before any directive filters are added.</div>`,
+    reflection:`<ol><li>Print test coupons, then both hemispheres, and assemble and wire the array.</li>
+      <li>Validate the Python measurement software against Room EQ Wizard.</li>
+      <li>Calibrate each driver on the finished array, including crosstalk through the shared air volume.</li>
+      <li>Build order-2 directivity filters for violin and speech, and choose a control scheme above the aliasing limit.</li>
+      <li>Measure Tufts music spaces with directive and omnidirectional sources and compare ISO 3382-1 metrics and auralizations.</li></ol>`
+  },
+  links:[]
+},
+{
+  id:"sam-pull",
+  status:"ongoing",
+  title:"The Sam Pull: Gesture-Controlled Electronic Instrument",
+  kicker:"Electronic Musical Instrument Design · Fall 2026",
+  category:"Electronics & Robotics",
+  summary:"A two-handed wearable instrument for experimental noise music. Each hand wears a laser-cut panel of buttons, soft pots, and motion sensors, and two Arduinos stream the readings to a Max patch that triggers and processes samples.",
+  cover:"sampull-build.jpg",
+  sectionLabels:{results:"Version 1", reflection:"Version 2 plans"},
+  glance:{
+    role:"",
+    team:"Charlie Krebs, Morgan, Chelsie, and Riley",
+    course:"Electronic Musical Instrument Design, Tufts",
+    timeline:"Fall 2026 (ongoing)"
+  },
+  metrics:[
+    {v:"2", l:"Independent hand panels, each with its own Arduino"},
+    {v:"14", l:"Buttons, soft pots, joystick, and motion sensors"},
+    {v:"26", l:"Sensor values streamed to Max each cycle"},
+    {v:"3", l:"Sample layers, shown on an 8×8 LED matrix"}
+  ],
+  sections:{
+    overview:`<p>The Sam Pull is played with hand and arm gestures. Two detached wooden panels strap to the player's hands, so each hand can move freely in every direction. Buttons trigger samples, and soft pots, a joystick, and the tilt of each hand shape the sound. It's built for noise music: breakcore-inspired percussion, ambient synths, and chaotic sound clips, including a heart monitor with breathing between the pulses.</p>`,
+    challenge:`<p>The instrument needed to be playable on two separate hands with no cable between them, have controls that are intuitive across a range of hand sizes, and turn noisy sensor readings into musically useful parameters with little lag.</p>`,
+    process:`<h3>Mechanical design</h3>
+      <p>Each hand has two laser-cut plywood plates separated by 40 mm standoffs. The larger plate holds the playing surface, with controls mounted through measured laser-cut holes; the Arduino and breadboard mount underneath. A smaller inner plate holds the motion sensor and a 3D-printed mount for six AA batteries. The thumb control sits opposite the finger buttons, with a velcro strap to hold the panel on the hand.</p>
+      ${figs("", fig("sampull-build.jpg","Both hand panels during assembly, with the battery mount and inner plate"), fig("sampull-block.jpg","Block diagram of both hands' circuits"))}
+      <h3>Electronics and mapping</h3>
+      <p>Each hand runs an Arduino Uno R4 WiFi with two soft pots, three step switches, and an LSM6DSOX accelerometer/gyroscope. The left hand adds a layer-select button and an 8×8 LED matrix; the right hand adds a joystick.</p>
+      <div class="tablewrap"><table class="data"><thead><tr><th>Control</th><th>Musical parameter</th></tr></thead><tbody>
+      <tr><td>Step switches</td><td>Sample triggers 1–4</td></tr>
+      <tr><td>Left-hand thumb button</td><td>Sample layer (shown on the LED matrix)</td></tr>
+      <tr><td>Soft pots (4)</td><td>Pitch bend, reverb, filter cutoff, LFO amount</td></tr>
+      <tr><td>Hand tilt (accelerometer)</td><td>Volume, LFO rate</td></tr>
+      <tr><td>Joystick</td><td>Playback rate</td></tr></tbody></table></div>
+      <h3>Software</h3>
+      <p>One Arduino sends its readings over Wi-Fi to the other every 20 ms. The receiving Arduino combines both hands' data into one list of 26 values and sends it over serial to Max. The Arduinos convert some readings first: hand tilt is calculated from the accelerometer as an angle of 0–180° from vertical, and the joystick is re-centered on zero.</p>
+      <p>The Max patch decodes the serial stream, scales each reading to the range its effect needs, routes the triggers to the active sample layer, and runs all audio through one effects chain (filter, pitch shift, overdrive, and reverb). For example, the reverb soft pot is clipped and scaled so that 0 ms of reverb plays when it isn't touched, rising to 1000 ms when pressed at one end.</p>
+      ${figs("one", fig("sampull-max.jpg","Main Max patch: serial decoding, sensor scaling, sample routing, and effects loop"))}`,
+    results:`<p>Version 1 works as a complete instrument: both hands trigger and shape samples in real time through Max. Testing surfaced a few issues:</p>
+      <ul><li><strong>Ergonomics:</strong> the six AA batteries made the panels heavier than expected, creating a large moment about the wrist, and the palm strap limited finger reach along the full 100 mm of the soft pots.</li>
+      <li><strong>Latency:</strong> Wi-Fi communication initially lagged by seconds. Raising the baud rate and sending more often largely fixed it.</li>
+      <li><strong>Unfinished feature:</strong> a time-of-flight distance sensor is wired and tested but not yet used in software.</li></ul>`,
+    reflection:`<ul><li>A centrally mounted hand strap that supports the weight without restricting the fingers</li>
+      <li>Bluetooth instead of Wi-Fi, and a fully wireless setup with both hands on battery power</li>
+      <li>The distance sensor controlling distortion and noise level</li>
+      <li>More sample layers, effects that apply to individual samples, and an all-off button</li></ul>`
+  },
+  links:[]
+},
+{
+  id:"me70-labview",
+  title:"LabVIEW Data Acquisition: Temperature, Force & Airflow",
+  kicker:"Instruments & Experiments · Spring 2026",
+  category:"Instrumentation",
+  summary:"Three measurement labs using LabVIEW and NI CompactDAQ hardware: a thermocouple experiment I designed on skin temperature during exercise, a load-cell calibration, and fan airflow measurement with spectral analysis.",
+  cover:"me70-3b-vi.jpg",
+  coverFit:"contain",
+  glance:{
+    role:"",
+    team:"Small lab groups (Lab 5A with Benjamin Ledru)",
+    course:"ME 70 — Instruments & Experiments, Tufts",
+    timeline:"Spring 2026"
+  },
+  metrics:[
+    {v:"3", l:"LabVIEW VIs built for different sensors and NI modules"},
+    {v:"0.9996", l:"Average load-cell calibration slope over 5 trials"},
+    {v:"±0.08 lbf", l:"Load-cell calibration uncertainty"},
+    {v:"10.3 dB", l:"Airflow signal-to-noise ratio, 5 cm from the fan"}
+  ],
+  sections:{
+    overview:`<p>In ME 70, each lab paired a sensor with NI CompactDAQ hardware and a LabVIEW VI that I built to acquire, display, and save the data, followed by analysis of uncertainty, sampling, and cost. These three labs covered temperature, force, and airflow.</p>`,
+    process:`<h3>Lab 3B: Skin temperature during exercise (open-ended)</h3>
+      <p>This lab asked each group to design its own experiment. Our question: how does the skin temperature over the triceps change after 10 push-ups, with and without a jacket? We wrote the VI from scratch to read two thermocouples through an NI 9219 module. We held both thermocouples in place with Coban tape so one could back up the other, kept the push-up count and pace fixed with a video, and recorded a baseline before each test and three minutes of data after.</p>
+      ${figs("", fig("me70-3b-setup.jpg","Test setup: NI 9219 module, laptop running the VI, and pacing video","cover"), fig("me70-3b-vi.jpg","LabVIEW block diagram, annotated"))}
+      <h3>Lab 4A: Load-cell calibration</h3>
+      <p>We wired an Omega LC101-250 S-beam load cell to an NI 9237 bridge module as a full bridge, built a VI to read and average force, and calibrated it with hanging weights from 0 to about 32 lbf over five trials. A linear fit of each trial gave the calibration, and we estimated its uncertainty from the spread between trials. The calibrated system then measured an unknown weight at 7.06 lbf.</p>
+      ${figs("", fig("me70-4a-vi.jpg","Block diagram with the calibration applied"), fig("me70-4a-cal.jpg","Calibration trial: measured vs. applied load"))}
+      <h3>Lab 5A: Airflow and power spectrum</h3>
+      <p>A CPU fan was switched on and off every 5 seconds through a MOSFET driven by an NI 9263 analog output, while an NI 9201 read a wind-velocity sensor. The VI controlled the fan and logged data at the same time. In MATLAB, we compared the control signal at two sampling rates and the measured velocity at 5 cm and 20 cm from the fan, in both the time and frequency domains.</p>
+      ${figs("", fig("me70-5a-setup.jpg","Fan, velocity sensor, and MOSFET switching circuit","cover"), fig("me70-5a-vi.jpg","VI that drives the fan and logs the sensor signal"))}
+      ${figs("three", fig("me70-5a-1a.jpg","Control signal, high sample rate"), fig("me70-5a-2a.jpg","Measured velocity at 5 cm"), fig("me70-5a-psd1b.jpg","Power spectrum of the undersampled control signal"))}`,
+    results:`<ul><li><strong>Temperature:</strong> skin temperature rose faster with the jacket on (0.0070 °C/s vs. 0.0043 °C/s), as expected with less heat dissipation. However, the thermocouples' ±2.2 °C accuracy was larger than the change being measured, so only the relative trend is meaningful. The backup thermocouple was essential: in each run, one of the two lost good contact.</li>
+      <li><strong>Force:</strong> the five calibration trials averaged a slope of 0.9996, with uncertainty of −0.066/+0.083 lbf.</li>
+      <li><strong>Airflow:</strong> the undersampled control signal kept its 0.1 Hz fundamental but lost the higher harmonics that make a clean square wave. The real airflow was much less square than the command because of turbulence, and the signal-to-noise ratio dropped from 10.3 dB at 5 cm to 9.2 dB at 20 cm as the flow weakened while room noise stayed the same.</li></ul>`,
+    reflection:`<p>These labs built practical habits for experimental work: planning redundancy into sensor setups, checking whether instrument uncertainty is smaller than the effect being measured, and choosing a sampling rate that captures the frequencies that matter. Next time, I would attach thermocouples with adhesive for more consistent contact and use two per arm so the readings could be averaged.</p>`
+  },
+  links:[]
 }
 ];
 
-const ORDER=["banjo","room-acoustics","robot","pcbs","design-eval","drill-noise","pin-and-pull","multi-tool","carbon-plate","human-body"];
+const ORDER=["dodec","banjo","room-acoustics","sam-pull","robot","pcbs","me70-labview","design-eval","drill-noise","pin-and-pull","multi-tool","carbon-plate","human-body"];
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 
 const EXPERIENCE = [
@@ -853,7 +1043,8 @@ const AURAL = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s);
 const SECTION_LABELS = {overview:"Overview", challenge:"The challenge", process:"Process", results:"Results", reflection:"Reflection"};
-const GLANCE_LABELS = {role:"My role", team:"Team", course:"Course", timeline:"Timeline", tools:"Tools", skills:"Skills"};
+const GLANCE_LABELS = {role:"My role", team:"Team", course:"Course", timeline:"Timeline"};
+const ongoing = p => p.status==="ongoing" ? `<span class="badge">Ongoing</span>` : "";
 
 let activeFilter = "All";
 function renderCards(){
@@ -861,12 +1052,11 @@ function renderCards(){
   $("#filters").innerHTML = cats.map(c=>`<button class="${c===activeFilter?'on':''}" data-f="${c}">${c}</button>`).join("");
   const list = PROJECTS.filter(p=>activeFilter==="All"||p.category===activeFilter);
   $("#cards").innerHTML = list.map(p=>{
-    const tags = [...(p.glance.tools||[])].slice(0,3).map(t=>`<span class="tag">${t}</span>`).join("");
     const thumb = p.cover
       ? `<div class="thumb ${p.coverFit==='contain'?'contain':''}"><img loading="lazy" src="img/${p.cover}" alt=""></div>`
       : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ebe6dc,#ddd6c9)"><span class="mono" style="color:var(--ink-3)">Write-up coming soon</span></div>`;
     return `<button class="card ${p.featured&&activeFilter==='All'?'feature':''} fade" data-p="${p.id}">${thumb}
-      <div class="info"><span class="kicker mono">${p.kicker}</span><h3>${p.title}</h3><p>${p.summary}</p><div class="tags">${tags}</div><span class="more">View project</span></div></button>`;
+      <div class="info">${ongoing(p)}<span class="kicker mono">${p.kicker}</span><h3>${p.title}</h3><p>${p.summary}</p><span class="more">View project</span></div></button>`;
   }).join("");
 }
 
@@ -886,8 +1076,9 @@ function renderProject(id){
     return `<div><dt>${GLANCE_LABELS[k]}</dt><dd>${val}</dd></div>`;
   }).join("");
   const secKeys = Object.keys(SECTION_LABELS);
+  const LBL = Object.assign({}, SECTION_LABELS, p.sectionLabels||{});
   const filled = secKeys.filter(k=>p.sections[k]);
-  const toc = filled.map(k=>`<button data-sec="${k}">${SECTION_LABELS[k]}</button>`).join("");
+  const toc = filled.map(k=>`<button data-sec="${k}">${LBL[k]}</button>`).join("");
   const links = (p.links||[]).map((l,j)=>`<a class="btn ${j?'ghost':''}" href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")
     || `<div class="slot">Add links: report, slides, video, code</div>`;
   const metrics = p.metrics && p.metrics.length
@@ -897,7 +1088,7 @@ function renderProject(id){
   const sections = secKeys.map(k=>{
     if(!p.sections[k]) return `<div class="slot">Add section: <strong>${SECTION_LABELS[k]}</strong></div>`;
     n++;
-    return `<section class="p-section" id="sec-${k}"><span class="mono">${String(n).padStart(2,"0")}</span><h2>${SECTION_LABELS[k]}</h2><div class="prose">${p.sections[k]}</div></section>`;
+    return `<section class="p-section" id="sec-${k}"><span class="mono">${String(n).padStart(2,"0")}</span><h2>${LBL[k]}</h2><div class="prose">${p.sections[k]}</div></section>`;
   }).join("");
   const refs = p.references ? `<section class="p-section"><span class="mono">Reference</span><div class="prose"><p style="font-size:15px">${p.references}</p></div></section>` : "";
   const cover = p.cover
@@ -907,7 +1098,7 @@ function renderProject(id){
 
   $("#project").innerHTML = `<div class="fade">
     <header class="p-hero wrap"><button class="back" data-home>← All projects</button>
-      <div class="kicker mono">${p.kicker}</div><h1>${p.title}</h1><p class="summary">${p.summary}</p></header>
+      <div class="kicker mono">${p.kicker}${ongoing(p)}</div><h1>${p.title}</h1><p class="summary">${p.summary}</p></header>
     ${cover}
     <div class="wrap p-layout">
       <aside class="glance"><h6>Project at a glance</h6><dl>${glance}</dl>
@@ -942,27 +1133,46 @@ function renderAuralizer(){
 }
 
 /* ---------------- routing (hash = project id) ---------------- */
+const TABS = ["projects","about-me","work-experience","skills"];
+let activeTab = "projects";
+function showTab(tab){
+  activeTab = TABS.includes(tab) ? tab : "projects";
+  document.querySelectorAll(".tabbar button,.navlinks [data-tab]").forEach(b=>b.classList.toggle("on", b.dataset.tab===activeTab));
+  document.querySelectorAll(".tabpanel").forEach(p=>p.classList.toggle("on", p.dataset.panel===activeTab));
+}
 function route(){
   const id = location.hash.replace("#","");
+  if(TABS.includes(id)){
+    document.body.classList.remove("viewing-project");
+    document.title = "Charles Krebs — Mechanical Engineering Portfolio";
+    showTab(id); return;
+  }
   if(id && renderProject(id)){
+    document.querySelectorAll(".navlinks [data-tab]").forEach(b=>b.classList.remove("on"));
     document.body.classList.add("viewing-project"); window.scrollTo(0,0);
     document.title = PROJECTS.find(p=>p.id===id).title + " — Charles Krebs";
   } else {
     document.body.classList.remove("viewing-project");
     document.title = "Charles Krebs — Mechanical Engineering Portfolio";
+    showTab(activeTab);
   }
 }
 function goHome(section){
-  if(location.hash){ history.pushState(null,"",location.pathname); route(); }
-  if(section){ requestAnimationFrame(()=>{ const t = section==="top"?document.body:document.getElementById(section); t && t.scrollIntoView({behavior:"smooth"}); }); }
+  if(document.body.classList.contains("viewing-project")){ history.pushState(null,"","#"+activeTab); route(); }
+  if(section){ requestAnimationFrame(()=>{ if(section==="top"){ window.scrollTo({top:0,behavior:"smooth"}); return; } const t=document.getElementById(section); t && t.scrollIntoView({behavior:"smooth"}); }); }
+}
+function openTab(tab){
+  history.pushState(null,"","#"+tab); route();
+  requestAnimationFrame(()=>document.getElementById("tabs").scrollIntoView({behavior:"smooth"}));
 }
 
 document.addEventListener("click",e=>{
-  const t = e.target.closest("[data-p],[data-go],[data-home],[data-f],[data-sec],figure");
+  const t = e.target.closest("[data-p],[data-tab],[data-go],[data-home],[data-f],[data-sec],figure");
   if(!t) return;
   if(t.dataset.p){ location.hash = t.dataset.p; }
+  else if(t.dataset.tab){ openTab(t.dataset.tab); }
   else if(t.dataset.go){ goHome(t.dataset.go); }
-  else if(t.hasAttribute("data-home")){ goHome("work"); }
+  else if(t.hasAttribute("data-home")){ openTab("projects"); }
   else if(t.dataset.f){ activeFilter=t.dataset.f; renderCards(); }
   else if(t.dataset.sec){ document.getElementById("sec-"+t.dataset.sec).scrollIntoView({behavior:"smooth"}); }
   else if(t.tagName==="FIGURE"){ const lb=$("#lightbox"); lb.querySelector("img").src=t.querySelector("img").src; lb.querySelector("p").textContent=t.dataset.cap||""; lb.classList.add("open"); }
