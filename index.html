@@ -842,8 +842,8 @@ def get_weight(voltage):
   kicker:"Senior Thesis · 2026–27",
   category:"Acoustics",
   featured:true,
-  summary:"A low-cost, 3D-printed array of 12 independently driven loudspeakers, designed to reproduce the directional radiation patterns of instruments and speech for room acoustic measurement and auralization.",
-  cover:"dodec-cad.jpg",
+  summary:"A low-cost, 3D-printed array of 12 independently driven loudspeakers, designed to reproduce the directional radiation patterns of instruments and speech for room acoustic measurement. The array is assembled, and first measurements show all 12 drivers matched within ±1.3 dB.",
+  cover:"dodec-array.jpg",
   coverFit:"contain",
   sectionLabels:{results:"Current status", reflection:"Next steps"},
   glance:{
@@ -854,35 +854,39 @@ def get_weight(voltage):
   },
   metrics:[
     {v:"12", l:"Independently driven channels, one per driver"},
-    {v:"N = 2", l:"Spherical-harmonic order (9 coefficients)"},
-    {v:"260 mm", l:"Vertex-to-vertex size, reduced from 350 mm"},
-    {v:"0.84–1.06 kHz", l:"Predicted spatial aliasing onset"}
+    {v:"N = 2", l:"Spherical-harmonic order (9 patterns)"},
+    {v:"±1.3 dB", l:"Driver match before calibration, 300–1500 Hz"},
+    {v:"1060 Hz", l:"Predicted spatial aliasing onset"}
   ],
   sections:{
-    overview:`<p>Room acoustic measurements normally use an omnidirectional loudspeaker, but real sources such as a violin or a voice radiate unevenly. A source that can reproduce those directivity patterns makes room metrics and auralizations more realistic. Research groups such as IEM Graz, RWTH Aachen, and Penn State have built arrays that do this, but they are complex and expensive. The goal of this thesis is a simpler array that practitioners could build themselves.</p>
-      <p>The array uses 12 drivers on a 3D-printed dodecahedron. Because each driver gets its own signal, the array can play an omnidirectional pattern or a directive one. It will be used to measure Tufts music spaces with a first-order ambisonic microphone, and its results compared against a conventional omnidirectional source.</p>`,
+    overview:`<p>Room acoustic measurements (ISO 3382-1) use an omnidirectional loudspeaker, but voices and instruments radiate directionally, and source directivity has a significant effect on how a room is perceived. Research groups such as IEM Graz, RWTH Aachen, and Penn State have built arrays that reproduce directivity, but they are complex and expensive. The goal of this thesis is a simpler array that practitioners could build themselves.</p>
+      <p>The array uses 12 drivers in a 3D-printed dodecahedron. Because each driver gets its own signal, the array can play an omnidirectional pattern or a directive one. The research question for this first version: can a 3D-printed, 12-channel array produce an omnidirectional impulse response that meets ISO 3382-1, as the base for order-2 directivity?</p>`,
     challenge:`<p>The main trade-offs are between pattern order, channel count, size, and cost:</p>
-      <ul><li><strong>Pattern order:</strong> an order-N pattern needs (N + 1)² channels. A dodecahedron's 12 faces support order 2 (9 coefficients), which the literature places near the threshold of audibility. An icosahedron would reach order 3 but needs 20 channels, roughly doubling cost and build complexity.</li>
+      <ul><li><strong>Pattern order:</strong> spherical harmonics are standard 3D patterns that can be summed to make any directivity. An order-N pattern needs (N + 1)² channels. A dodecahedron's 12 faces support order 2 (9 patterns), which the literature places near what listeners can hear. An icosahedron would reach order 3 but needs 20 channels, roughly doubling cost and build complexity.</li>
       <li><strong>Size:</strong> a smaller array pushes the spatial aliasing limit higher (f<sub>a</sub> ≈ Nc / 2πr), but leaves less room for drivers and less air volume behind them.</li>
-      <li><strong>Signal chain:</strong> driving every speaker from its own amplifier channel makes real-time directive playback possible and keeps channels matched, but it is the largest cost in the project.</li></ul>`,
+      <li><strong>Signal chain:</strong> driving every speaker from its own amplifier channel makes real-time directive playback possible and keeps channels matched, but it is the largest cost in the project.</li></ul>
+      ${figs("one", fig("dodec-sh.jpg","Spherical-harmonic patterns up to order 2. Copper and teal lobes are opposite in phase."))}`,
     process:`<h3>Geometry and size</h3>
-      <p>I benchmarked published directive arrays to choose the size. The design went from 350 mm to 250 mm and settled at 260 mm vertex to vertex, which raises the predicted aliasing onset from about 620 Hz to roughly 0.84–1.06 kHz. None of the published 12-driver, order-2 arrays reports beamforming at 3–4 kHz; arrays that work at higher frequencies switch to a different control scheme above their limit.</p>
-      <div class="tablewrap"><table class="data"><thead><tr><th>Array</th><th>Drivers / order</th><th>Radius</th><th>Reported upper limit</th></tr></thead><tbody>
-      <tr><td>IEM ICO (Zotter)</td><td>20 / 3</td><td>300 mm</td><td>≈ 600 Hz</td></tr>
-      <tr><td>IEM / sonible IKO</td><td>20 / 3</td><td>210 mm</td><td>Crossover 1.5 kHz</td></tr>
-      <tr><td>ITA dodecahedron (Pollow)</td><td>12 / ~2</td><td>150 mm</td><td>≈ 1.5 kHz</td></tr>
-      <tr><td>IEM 16-driver (Kerscher)</td><td>16 / 3</td><td>85 mm</td><td>Patterns deform from 2.5 kHz</td></tr>
-      <tr><td>Penn State CSLA (Neal)</td><td>20 / 3</td><td>76 mm</td><td>Breakdown 2.5–4 kHz</td></tr>
-      <tr><td><strong>This work</strong></td><td>12 / 2</td><td>130 mm</td><td>~0.84–1.06 kHz (predicted)</td></tr></tbody></table></div>
+      <p>I reviewed published directive arrays to choose the size. The design went from 350 mm to 250 mm and settled at 260 mm vertex to vertex (130 mm radius), which raises the predicted aliasing onset from 624 Hz to 1060 Hz. Arrays that keep control up to 2.5–4 kHz are much smaller (76–120 mm radius) with 2–2.5" drivers. Above their limit, arrays switch to simpler control, such as panning or driving all speakers in phase.</p>
+      <div class="tablewrap"><table class="data"><thead><tr><th>Array</th><th>Drivers / order</th><th>Radius</th><th>Upper frequency limit</th><th>Above the limit</th></tr></thead><tbody>
+      <tr><td>IEM ICO (Zotter)</td><td>20 / 3</td><td>300 mm</td><td>≈ 600 Hz</td><td>—</td></tr>
+      <tr><td>IEM / sonible IKO</td><td>20 / 3</td><td>210 mm</td><td>1.5 kHz (crossover)</td><td>Panning (AllRAD)</td></tr>
+      <tr><td>IEM 3|9|3 (3D printed)</td><td>15 / 3 horiz.</td><td>120 mm</td><td>125 Hz – 2.9 kHz</td><td>Panning (AllRAD)</td></tr>
+      <tr><td>ITA dodecahedron (Pollow)</td><td>12 / ~2</td><td>150 mm</td><td>≈ 1.5 kHz</td><td>—</td></tr>
+      <tr><td>IEM 16-driver (Kerscher)</td><td>16 / 3</td><td>85 mm</td><td>2.5 kHz (patterns deform)</td><td>Unwanted side lobes</td></tr>
+      <tr><td>Penn State CSLA (Neal)</td><td>20 / 3</td><td>76 mm</td><td>2.52–4 kHz</td><td>All drivers in phase</td></tr>
+      <tr><td>ITA turntable (Klein)</td><td>rotated / ≤ 23</td><td>200 mm</td><td>12 kHz (by rotating)</td><td>Position errors above 5 kHz</td></tr>
+      <tr><td><strong>This work</strong></td><td>12 / 2</td><td>130 mm</td><td>1060 Hz (predicted)</td><td>Planned: added directional speaker</td></tr></tbody></table></div>
       <h3>Enclosure</h3>
-      <p>The enclosure is fully parametric in Onshape and will be printed in PETG on a Bambu Lab H2C as two hemispheres split at the equator. The 6 mm walls are printed as a sandwich (solid perimeters around a gyroid core), and each Peerless TC9FD18 3.5" driver is surface-mounted with through-bolts and nyloc nuts so nothing threads into the plastic. The halves join at a gasketed lap joint with countersunk bolts into captive nuts, and three speakON connectors exit through flattened vertices on the bottom.</p>
-      <p>All 12 drivers share one air volume. This is simpler to build and supports higher orders at low frequency. The trade-off is acoustic coupling between drivers, which will be compensated with multichannel (MIMO) filtering. For the directional modes, the drivers' volume velocities sum to zero, so the shared air only acts as a spring in the omnidirectional mode.</p>
+      <p>The enclosure is fully parametric in Onshape and printed in PLA as two halves, with 6 mm sandwich walls (four solid wall layers around a 25% infill core). Each Peerless TC9FD18 3.5" driver is surface-mounted with through-bolts so nothing threads into the plastic. The cables leave through three 8-pin speakON connectors on a knockout panel, and the array sits on a 3D-printed stand.</p>
+      <p>All 12 drivers share one air volume. This is simpler to build and gives better bass control, but the drivers interact acoustically, which will be compensated with multichannel filtering. With all 12 drivers in phase, the enclosure is predicted to roll off below about 290 Hz.</p>
+      ${figs("one", fig("dodec-cad.jpg","Parametric Onshape model of the enclosure"))}
       <h3>Signal chain</h3>
       <p>Each driver has its own D/A and amplifier channel, all on one clock. This allows real-time directive playback and measures all drivers in one pass, so room conditions can't drift between drivers.</p>
       <figure class="diagram" style="cursor:default"><svg viewBox="0 0 760 250" role="img" aria-label="Signal chain diagram">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b7f88"/></marker></defs>
         <g font-family="Inter,system-ui,sans-serif" font-size="13" text-anchor="middle">
-          <rect x="20" y="30" width="150" height="56" rx="9" fill="#16181d"/><text x="95" y="54" fill="#fff" font-weight="600">Laptop</text><text x="95" y="72" fill="#c9c6bf" font-size="12">Python</text>
+          <rect x="20" y="30" width="150" height="56" rx="9" fill="#16181d"/><text x="95" y="54" fill="#fff" font-weight="600">Laptop</text><text x="95" y="72" fill="#c9c6bf" font-size="12">Python · UMM-6 cal. mic</text>
           <rect x="20" y="160" width="150" height="56" rx="9" fill="#b4532a"/><text x="95" y="184" fill="#fff" font-weight="600">Ambeo VR mic</text><text x="95" y="202" fill="#f3e3d9" font-size="12">First-order ambisonic</text>
           <rect x="250" y="95" width="170" height="60" rx="9" fill="#16181d"/><text x="335" y="120" fill="#fff" font-weight="600">Audient iD48</text><text x="335" y="138" fill="#c9c6bf" font-size="12">12 D/A outs · mic preamps</text>
           <rect x="490" y="40" width="130" height="50" rx="9" fill="#16181d"/><text x="555" y="62" fill="#fff" font-weight="600">Ashly FX60.8</text><text x="555" y="78" fill="#c9c6bf" font-size="12">8-ch amplifier</text>
@@ -895,18 +899,24 @@ def get_weight(voltage):
           <path d="M620 65 L650 65 L650 112 L675 112"/><path d="M620 185 L650 185 L650 138 L675 138"/>
         </g>
         <g font-family="Inter,system-ui,sans-serif" font-size="11" fill="#7b7f88" text-anchor="middle">
-          <text x="210" y="48">USB</text><text x="210" y="208">4 × XLR</text><text x="462" y="129" text-anchor="start">DB25 + TRS</text><text x="650" y="230">3 × speakON NL8</text>
+          <text x="210" y="48">USB</text><text x="210" y="208">4 × XLR</text><text x="462" y="129" text-anchor="start">¼″ + DB25</text><text x="650" y="230">3 × speakON NL8</text>
         </g></svg><figcaption>One D/A and amplifier channel per driver, all on the iD48's clock</figcaption></figure>
-      <h3>Software and directivity filters</h3>
-      <p>I chose Python over Max for the measurement and control software because it's free, works with version control, and has signal-processing and spherical-harmonic libraries. A first version of the impulse-response tool is written: a Tkinter interface that plays an exponential sine sweep, deconvolves it with a Farina inverse filter, displays the four ambisonic channels, and saves files for comparison in Room EQ Wizard. Directive patterns will be fit to measured instrument directivity data (starting with the BYU violin data) and turned into FIR filters for each driver.</p>`,
-    results:`<ul><li><strong>Done:</strong> literature review (written as a thesis chapter), array-size benchmark, equipment decision matrix, design decision log, 3D-print material study, parametric CAD, a working Python impulse-response prototype, and the full hardware order.</li>
-      <li><strong>In progress:</strong> finishing the CAD at the final size, test prints, and a research poster.</li>
-      <li><strong>First milestone:</strong> an assembled array producing an omnidirectional impulse response that meets ISO 3382-1 decay-range requirements (≥ 35 dB for T20, ≥ 45 dB for T30), with channel gains matched to ±0.5 dB.</li></ul>
-      <div class="callout">The omnidirectional measurement is the order-0 test of the full chain: it checks every channel at once before any directive filters are added.</div>`,
-    reflection:`<ol><li>Print test coupons, then both hemispheres, and assemble and wire the array.</li>
-      <li>Validate the Python measurement software against Room EQ Wizard.</li>
-      <li>Calibrate each driver on the finished array, including crosstalk through the shared air volume.</li>
-      <li>Build order-2 directivity filters for violin and speech, and choose a control scheme above the aliasing limit.</li>
+      <h3>Directivity filters</h3>
+      <p>To play an instrument's pattern, its measured directivity (from the BYU directivity database) is encoded into 9 order-2 spherical-harmonic coefficients. Those coefficients are decoded to 12 driver weights using a 12 × 9 matrix of the face directions and radiation equalization filters, w(ω) = Y<sub>d</sub><sup>+</sup> EQ<sub>n</sub>(ω) a. One input signal then plays through 12 filtered channels.</p>
+      ${figs("", fig("dodec-target.jpg","Measured target: BYU trombone directivity, 1 kHz ⅓-octave band"), fig("dodec-coeffs.jpg","The same pattern encoded as 9 order-2 coefficients"))}
+      <p>I wrote the measurement and control software in Python. The first tool plays an exponential sine sweep, deconvolves it with a Farina inverse filter, displays the four ambisonic channels, and saves files for comparison in Room EQ Wizard.</p>`,
+    results:`<p>The array is printed, assembled, and wired, and it is producing sound. The first test checked each driver's response and polarity with a near-field UMM-6 measurement microphone.</p>
+      ${figs("one", fig("dodec-drivers.jpg","Near-field response of all 12 drivers (1/6 octave) and each driver's deviation from the median. Above about 1.6 kHz, near-field data is a relative comparison only."))}
+      <div class="callout">All 12 drivers matched within ±1.3 dB of the median from 300 to 1500 Hz and had the same polarity, before any calibration.</div>
+      <div class="tablewrap"><table class="data"><thead><tr><th>Success criterion</th><th>Target</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Channel match after calibration</td><td>Within ±0.5 dB</td><td>±1.3 dB before calibration</td></tr>
+      <tr><td>Decay range (ISO 3382-1)</td><td>≥ 35 dB (T20), ≥ 45 dB (T30) in every octave band</td><td>Next</td></tr>
+      <tr><td>Omnidirectional evenness (ISO 3382-1)</td><td>±1 dB up to 500 Hz, to ±6 dB at 4 kHz</td><td>Next</td></tr>
+      <tr><td>Order-2 directivity</td><td>Within ±3 dB of the BYU target over the main lobe, 300 Hz – 1 kHz</td><td>Planned</td></tr></tbody></table></div>`,
+    reflection:`<ol><li>Calibrate all 12 channels to within ±0.5 dB.</li>
+      <li>Test the omnidirectional response against ISO 3382-1 for decay range and evenness in every direction.</li>
+      <li>Test how the printed walls vibrate, and choose a stiffening and damping approach.</li>
+      <li>Synthesize order-2 directivity from the BYU data, and add a directional speaker for control above the aliasing limit.</li>
       <li>Measure Tufts music spaces with directive and omnidirectional sources and compare ISO 3382-1 metrics and auralizations.</li></ol>`
   },
   links:[]
